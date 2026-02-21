@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure System Access</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+#passwordScreen, #terminalScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+#passwordScreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: black;
+}
+
+input {
+    background: black;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 12px;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #001100;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+}
+
+#terminalScreen {
+    display: none;
+    padding: 15px;
+    white-space: pre-wrap;
+    font-size: 14px;
+}
+
+.glitch {
+    animation: glitch 0.15s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 0 red; }
+    50% { text-shadow: -2px 0 blue; }
+    100% { text-shadow: 2px 0 red; }
+}
+
+#cameraOverlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,255,0,0.1) 0%, rgba(0,0,0,1) 70%);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    color: red;
+    font-size: 20px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div id="passwordScreen">
+    <h2>ENTER ACCESS KEY</h2>
+    <input type="password" id="passwordInput" placeholder="Access Key">
+    <button onclick="checkPassword()">ACCESS SYSTEM</button>
+    <p id="error"></p>
+</div>
+
+<div id="terminalScreen"></div>
+
+<div id="cameraOverlay">
+    📷 CAMERA ACCESS GRANTED<br>
+    Recording Subject...
+</div>
+
+<audio id="creepySound" loop>
+    <source src="https://www.soundjay.com/ambient/ambience-dark-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const correctPassword = "Chelsea2026";
+const terminal = document.getElementById("terminalScreen");
+const creepySound = document.getElementById("creepySound");
+const cameraOverlay = document.getElementById("cameraOverlay");
+
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    if (input === correctPassword) {
+        document.getElementById("passwordScreen").style.display = "none";
+        terminal.style.display = "block";
+        enterFullscreen();
+        creepySound.play();
+        startHack();
+    } else {
+        document.getElementById("error").innerText = "ACCESS DENIED";
+    }
+}
+
+function enterFullscreen() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+    }
+}
+
+function typeLine(text, speed = 40) {
+    return new Promise(resolve => {
+        let i = 0;
+        function typing() {
+            if (i < text.length) {
+                terminal.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            } else {
+                terminal.innerHTML += "\n";
+                resolve();
+            }
+        }
+        typing();
+    });
+}
+
+async function startHack() {
+    await typeLine("Establishing encrypted tunnel...");
+    await typeLine("Target device located...");
+    await typeLine("User identified: Chelsea");
+    await typeLine("Bypassing firewall...");
+    await typeLine("Injecting remote surveillance protocol...");
+    
+    terminal.classList.add("glitch");
+
+    setTimeout(async () => {
+        terminal.classList.remove("glitch");
+        cameraOverlay.style.display = "flex";
+        await typeLine("Camera access granted.");
+        await typeLine("Capturing live feed...");
+    }, 2000);
+
+    setTimeout(async () => {
+        cameraOverlay.style.display = "none";
+        await typeLine("Analyzing subject profile...");
+        await typeLine("Confidence Level: 999%");
+        await typeLine("Charisma Index: MAXIMUM");
+        await typeLine("Threat Level: TOO ICONIC");
+        await typeLine("System Error...");
+        await typeLine("ERROR: Subject too legendary to hack.");
+        await typeLine("");
+        await typeLine("Chelsea, relax 😌");
+        await typeLine("This was just a prank.");
+        await typeLine("But the results are real...");
+        await typeLine("You are unstoppable 💚");
+        creepySound.pause();
+    }, 6000);
+}
+</script>
+
+</body>
+</html>
